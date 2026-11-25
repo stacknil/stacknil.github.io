@@ -46,7 +46,7 @@
         <p class="eyebrow">Systems programming · Product security · Supply chains</p>
         <h1 id="identity">stacknil</h1>
         <p class="hero-title">Systems tools.<br>Evidence you can inspect.</p>
-        <p class="lead">I build C++ and Python tools for Linux authentication logs, saved process evidence,
+        <p class="lead">I build C++ and Python tools for Linux process supervision, authentication logs,
           repository checks, and dependency review.</p>
         <div class="actions">
           <a class="button" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a>
@@ -55,6 +55,7 @@
         <aside id="review" class="review" aria-labelledby="review-title">
           <h2 id="review-title">Have five minutes?</h2>
           <ol>
+            <li><a href="https://github.com/stacknil/systems-foundations/blob/v0.4.0/docs/execution-boundary-review.md">Trace a child process from launch to cleanup</a><span>systems-foundations · C++20 execution boundary</span></li>
             <li><a href="https://github.com/stacknil/LogLens/blob/main/docs/reviewer-path.md">Inspect an auth-log finding</a><span>LogLens · parser coverage and evidence</span></li>
             <li><a href="#process-case">Trace two tools working together</a><span>Saved Linux evidence → telemetry</span></li>
             <li><a href="https://github.com/stacknil/scientific-computing-toolkit/blob/main/tools/sbom-diff-and-risk/docs/reviewer-path.md">Review a dependency change</a><span>SBOM diff · policy and provenance</span></li>
@@ -68,13 +69,23 @@
       <p class="section-intro">Released versions link to tags. Source and tests on main may include later work.</p>
       <div class="project-list">
         <article class="project">
+          <p class="meta">C++20 · Linux process supervision</p>
+          <h3><a href="https://github.com/stacknil/systems-foundations">systems-foundations</a></h3>
+          <p>The execution boundary lab launches a fixed child process and records which kernel controls took effect.
+            Its tests trace resource limits, file descriptor inheritance, and child cleanup after a timeout.</p>
+          <div class="link-row">
+            <a href="https://github.com/stacknil/systems-foundations/blob/v0.4.0/docs/execution-boundary-review.md">Review the execution boundary lab</a>
+            <a href="https://github.com/stacknil/systems-foundations/releases/tag/v0.4.0">Tagged v0.4.0</a>
+          </div>
+        </article>
+        <article class="project">
           <p class="meta">C++20 · Linux authentication logs</p>
           <h3><a href="https://github.com/stacknil/LogLens">LogLens</a></h3>
           <p>Offline auth-log analysis with parser coverage, time-separated detection episodes, and Markdown/JSON reports.
             Unsupported input stays visible; a finding is a triage signal.</p>
           <div class="link-row">
             <a href="https://github.com/stacknil/LogLens/blob/main/docs/reviewer-path.md">Code &amp; reproduction</a>
-            <a href="https://github.com/stacknil/LogLens/releases/tag/v0.6.0">Tagged v0.6.0</a>
+            <a href="https://github.com/stacknil/LogLens/releases/tag/v0.7.0">Tagged v0.7.0</a>
           </div>
         </article>
         <article class="project">
@@ -99,22 +110,12 @@
         </article>
         <article class="project">
           <p class="meta">Python · Software supply chains</p>
-          <h3><a href="https://github.com/stacknil/scientific-computing-toolkit">scientific-computing-toolkit</a></h3>
+          <h3><a href="https://github.com/stacknil/scientific-computing-toolkit">sbom-diff-and-risk</a></h3>
           <p>The flagship SBOM/dependency diff tool produces JSON, Markdown, and SARIF policy-review artifacts.
             Optional provenance is context, not a vulnerability or package-safety verdict.</p>
           <div class="link-row">
             <a href="https://github.com/stacknil/scientific-computing-toolkit/blob/main/tools/sbom-diff-and-risk/docs/reviewer-path.md">Inspect &amp; reproduce</a>
-            <a href="https://github.com/stacknil/scientific-computing-toolkit/releases/tag/v1.1.0">Tagged v1.1.0</a>
-          </div>
-        </article>
-        <article class="project supporting">
-          <p class="meta">Python · Supporting systems labs</p>
-          <h3><a href="https://github.com/stacknil/systems-foundations">systems-foundations</a></h3>
-          <p>Four Linux evidence mini-labs for saved authentication, socket, permission, and process state.
-            A process-diff adapter emits JSONL for telemetry-lab; it does not collect live telemetry.</p>
-          <div class="link-row">
-            <a href="https://github.com/stacknil/systems-foundations/blob/main/projects/linux-process-observe/README.md">Process lab &amp; tests</a>
-            <a href="https://github.com/stacknil/systems-foundations/releases/tag/v0.3.0">Tagged v0.3.0</a>
+            <a href="https://github.com/stacknil/scientific-computing-toolkit/releases/tag/v1.2.0">Tagged v1.2.0</a>
           </div>
         </article>
         <article class="project supporting">
