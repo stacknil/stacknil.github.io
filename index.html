@@ -66,7 +66,7 @@
     <section id="projects" class="wrap" aria-labelledby="projects-title">
       <p class="eyebrow">01 / Code</p>
       <h2 id="projects-title">Selected projects</h2>
-      <p class="section-intro">Released versions link to tags. Source and tests on main may include later work.</p>
+      <p class="section-intro">Examples on main may include changes made after the tagged releases.</p>
       <div class="project-list">
         <article class="project">
           <p class="meta">C++20 · Linux process supervision</p>
@@ -81,28 +81,30 @@
         <article class="project">
           <p class="meta">C++20 · Linux authentication logs</p>
           <h3><a href="https://github.com/stacknil/LogLens">LogLens</a></h3>
-          <p>Offline auth-log analysis with parser coverage, time-separated detection episodes, and Markdown/JSON reports.
-            Unsupported input stays visible; a finding is a triage signal.</p>
+          <p>LogLens reads Linux authentication logs and reports unsupported lines alongside findings.
+            Its multi-host benchmark checks that faster lookups preserve every byte of the reports.</p>
           <div class="link-row">
-            <a href="https://github.com/stacknil/LogLens/blob/main/docs/reviewer-path.md">Code &amp; reproduction</a>
+            <a href="https://github.com/stacknil/LogLens/blob/main/docs/performance-envelope.md#multi-host-summaries">Multi-host benchmark</a>
+            <a href="https://github.com/stacknil/LogLens/pull/142">Timing and memory results</a>
             <a href="https://github.com/stacknil/LogLens/releases/tag/v0.7.1">Tagged v0.7.1</a>
           </div>
         </article>
         <article class="project">
           <p class="meta">Python · Detection workflows</p>
           <h3><a href="https://github.com/stacknil/telemetry-lab">telemetry-lab</a></h3>
-          <p>Five local, file-based demos covering event windows, rule deduplication, and investigations.
-            Schemas and run manifests connect outputs to inputs. This is a lab, not a SIEM.</p>
+          <p>Five local demos cover event windows, rule deduplication and investigations.
+            The window demo keeps empty intervals so a gap breaks a streak of high error rates.</p>
           <div class="link-row">
             <a href="https://github.com/stacknil/telemetry-lab/blob/main/docs/operator-reproduction.md">Run the demos</a>
+            <a href="https://github.com/stacknil/telemetry-lab/pull/101">Empty-window results</a>
             <a href="https://github.com/stacknil/telemetry-lab/releases/tag/v1.2">Tagged v1.2</a>
           </div>
         </article>
         <article class="project">
           <p class="meta">Python · Repository hygiene</p>
           <h3><a href="https://github.com/stacknil/repo-sentinel-lite">repo-sentinel-lite</a></h3>
-          <p>Repository scans with redacted output, reviewed baselines, and changed-file checks for pre-commit workflows.
-            Heuristic findings support review; a clean scan cannot prove secrets are absent.</p>
+          <p>Scan repositories with redacted reports and reviewed baselines. The changed-file check stops if Git
+            cannot read a revision. A clean scan can still miss secrets.</p>
           <div class="link-row">
             <a href="https://github.com/stacknil/repo-sentinel-lite/blob/main/docs/consumer-minimal-setup.md">Consumer setup</a>
             <a href="https://github.com/stacknil/repo-sentinel-lite/releases/tag/v0.8.1">Tagged v0.8.1</a>
@@ -111,8 +113,8 @@
         <article class="project">
           <p class="meta">Python · Software supply chains</p>
           <h3><a href="https://github.com/stacknil/scientific-computing-toolkit">sbom-diff-and-risk</a></h3>
-          <p>The flagship SBOM/dependency diff tool produces JSON, Markdown, and SARIF policy-review artifacts.
-            Optional provenance is context, not a vulnerability or package-safety verdict.</p>
+          <p>Compare two software bills of materials and trace a dependency change through local policy checks.
+            Review the results in JSON, Markdown or SARIF. Provenance alone cannot establish package safety.</p>
           <div class="link-row">
             <a href="https://github.com/stacknil/scientific-computing-toolkit/blob/main/tools/sbom-diff-and-risk/docs/reviewer-path.md">Inspect &amp; reproduce</a>
             <a href="https://github.com/stacknil/scientific-computing-toolkit/releases/tag/v1.2.0">Tagged v1.2.0</a>
@@ -134,15 +136,17 @@
       <p class="eyebrow">02 / Decisions &amp; evidence</p>
       <h2 id="cases-title">Selected engineering cases</h2>
       <article id="process-case" class="case featured">
-        <p class="meta">systems-foundations + telemetry-lab · Merged after v1.2</p>
+        <p class="meta">systems-foundations + telemetry-lab · Reproducible integration</p>
         <h3>Saved process evidence → telemetry aggregation</h3>
-        <p>The case study reports seven observations, one observation-time window, and zero alerts using two pinned
-          implementations. The timestamp describes a snapshot comparison, not when each change occurred.
-          This exercises ingestion and aggregation, not detection efficacy.</p>
-        <p class="limitation">Public: pinned code, synthetic fixtures, and producer goldens. Full execution receipts remain privately retained.</p>
+        <p>Compare two synthetic Linux snapshots and pass seven observations into telemetry-lab.
+          Run the consumer twice, compare the CSV files and validate the summaries and manifests.
+          All seven records share the time of the comparison and fall into one window.</p>
+        <p class="limitation">The default rules produce zero alerts in this example. The replay checks ingestion and aggregation.
+          Detection accuracy remains unmeasured.</p>
         <div class="link-row">
-          <a href="https://github.com/stacknil/telemetry-lab/blob/de542cb3cadba776c8e759f786152f9222fdfdb7/docs/case-study-process-evidence-to-telemetry.md">Read the case &amp; reproduction path</a>
-          <a href="https://github.com/stacknil/telemetry-lab/pull/96">Merged PR #96</a>
+          <a href="https://github.com/stacknil/telemetry-lab/blob/main/docs/process-evidence-integration.md">Run the integration check</a>
+          <a href="https://github.com/stacknil/telemetry-lab/pull/97">Inspect the tests in #97</a>
+          <a href="https://github.com/stacknil/telemetry-lab/blob/de542cb3cadba776c8e759f786152f9222fdfdb7/docs/case-study-process-evidence-to-telemetry.md">Read the original case</a>
         </div>
       </article>
       <div class="case-list">
@@ -182,7 +186,7 @@
       <p>For a bug or technical question, open an issue in the relevant repository with a command and a sanitized example.</p>
       <div class="link-row">
         <a href="https://github.com/stacknil">GitHub / stacknil</a>
-        <a href="https://github.com/stacknil/stacknil">Profile README &amp; upstream contributions</a>
+        <a href="https://github.com/stacknil/stacknil#selected-upstream-contributions">Upstream contributions</a>
         <a href="mailto:stacknil@proton.me">stacknil@proton.me</a>
       </div>
     </section>
