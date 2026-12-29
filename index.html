@@ -55,7 +55,7 @@
         <aside id="review" class="review" aria-labelledby="review-title">
           <h2 id="review-title">Have five minutes?</h2>
           <ol>
-            <li><a href="https://github.com/stacknil/systems-foundations/blob/v0.4.0/docs/execution-boundary-review.md">Trace a child process from launch to cleanup</a><span>systems-foundations · C++20 execution boundary</span></li>
+            <li><a href="https://github.com/stacknil/systems-foundations/blob/main/docs/execution-boundary-review.md">Trace a child process from launch to cleanup</a><span>systems-foundations · C++20 execution boundary</span></li>
             <li><a href="https://github.com/stacknil/LogLens/blob/main/docs/reviewer-path.md">Inspect an auth-log finding</a><span>LogLens · parser coverage and evidence</span></li>
             <li><a href="#process-case">Trace two tools working together</a><span>Saved Linux evidence → telemetry</span></li>
             <li><a href="https://github.com/stacknil/scientific-computing-toolkit/blob/main/tools/sbom-diff-and-risk/docs/reviewer-path.md">Review a dependency change</a><span>SBOM diff · policy and provenance</span></li>
@@ -71,10 +71,10 @@
         <article class="project">
           <p class="meta">C++20 · Linux process supervision</p>
           <h3><a href="https://github.com/stacknil/systems-foundations">systems-foundations</a></h3>
-          <p>The execution boundary lab launches a fixed child process and records which kernel controls took effect.
-            Its tests trace resource limits, file descriptor inheritance, and child cleanup after a timeout.</p>
+          <p>The C++20 lab traces a child process from launch to cleanup, including resource limits and inherited file descriptors.
+            On main, an opt-in cgroup v2 test checks whether a timeout also stops a descendant in a separate session.</p>
           <div class="link-row">
-            <a href="https://github.com/stacknil/systems-foundations/blob/v0.4.0/docs/execution-boundary-review.md">Review the execution boundary lab</a>
+            <a href="https://github.com/stacknil/systems-foundations/blob/main/docs/execution-boundary-review.md#delegated-tree-cleanup">Check cgroup cleanup on main</a>
             <a href="https://github.com/stacknil/systems-foundations/releases/tag/v0.4.0">Tagged v0.4.0</a>
           </div>
         </article>
